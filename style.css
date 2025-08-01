@@ -1,0 +1,22 @@
+body {
+      background-color: #343a40; /* dark background */
+      color: white;
+      font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif
+    }
+    .generate-btn {
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      transition: 0.3s;
+    }
+    .generate-btn:hover {
+      background-color: #28a745;
+      color: white;
+      transform: scale(1.05);
+    }
+    footer {
+      background-color: #212529;
+      color: white;
+      padding: 10px 0;
+      text-align: center;
+    }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+       <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#">TODO App</a>
+          <!-- Align logout button to the right -->
+    <div class="ms-auto">
+      <button class="btn btn-outline-light" onclick="handleLogout()">Logout</button>
+    </div>
+
+    </div>
+  </nav>
+
+ 
+  <div class="container-fluid text-white" style="
+  min-height: 100vh;
+  background-image: url('');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+">
+  <!-- Centered box container -->
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 100vh; backdrop-filter: blur(2px);">
+    
+    <!-- Styled Box -->
+    <div class="bg-dark bg-opacity-75 text-white p-5 rounded shadow-lg text-center" style="max-width: 600px; width: 90%;">
+      <h1 class="mb-4">TODO GENERATOR APPLICATION</h1>
+      <button onclick="getRandomTodo()" id="qoute" class="btn btn-success generate-btn"> Generate TODO</button>
+      <div id="result" class="my-5"></div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+  <!-- ✅ Footer -->
+  <footer>
+    <p>&copy; 2025 TODO Generator | Built with ❤️</p>
+  </footer>
+
+  <!-- ✅ Script -->
+  <script>
+    const getRandomTodo = () => {
+      const api = new XMLHttpRequest();
+      api.open("GET", "https://dummyjson.com/todos");
+      api.send();
+      api.onreadystatechange = () => {
+        if (api.readyState === 4 && api.status >= 200 && api.status < 300) {
+          const response = JSON.parse(api.responseText);
+          const allTodo = response.todos;
+          const randomIndex = Math.floor(Math.random() * allTodo.length);
+          const displayTodo = allTodo[randomIndex];
+          document.getElementById('result').innerHTML = `
+            <div class="border rounded p-4 bg-dark shadow-lg">
+              <h2 class="text-light">Todo of the Moment!</h2>
+              <p class="fw-bolder text-warning fs-3">${displayTodo.todo}</p>
+            </div>`;
+        }
+      }
+    }
+
+    function handleLogout(){
+      localStorage.clear()
+      window.location = "index.html"
+    }
+  </script>
+
+
+
+</script>
+</html>
